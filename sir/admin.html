@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="user.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  
+<!-- DASHBOARD -->
+<div class="dashboard">
+<h2>ADMIN DASHBOARD</h2>
+  <div class="box">
+    <h3>Add Post</h3>
+
+    <select id="type">
+      <option>Announcement</option>
+      <option>Activity</option>
+    
+    </select>
+
+    <input type="text" id="title" placeholder="Title">
+    <textarea id="desc" placeholder="Description"></textarea>
+
+    <input type="file" id="imageInput" accept="image/*">
+
+    <img id="preview">
+
+    <button onclick="addPost()">POST</button>
+  </div>
+
+  <div id="postList"></div>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login / Register</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="login-bg"></div>
+<div class="container">
+
+  <!-- LOGIN CARD -->
+  <div id="loginBox">
+
+    <h2>🏥 NurseLink Login</h2>
+
+    <div class="input-group">
+      <span>👤</span>
+      <input id="loginUser" placeholder="Username">
+    </div>
+
+    <div class="input-group">
+      <span>🔒</span>
+      <input id="loginPass" type="password" placeholder="Password">
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <p onclick="showRegister()">No account? <b>Register</b></p>
+
+  </div>
+
+  <!-- REGISTER CARD -->
+  <div id="registerBox" class="hidden">
+
+    <h2>📝 Create Account</h2>
+
+    <div class="input-group">
+      <span>👤</span>
+      <input id="regUser" placeholder="Username">
+    </div>
+
+    <div class="input-group">
+      <span>🔒</span>
+      <input id="regPass" type="password" placeholder="Password">
+    </div>
+
+    <button onclick="register()">Register</button>
+
+    <p onclick="showLogin()">Back to Login</p>
+
+  </div>
+
+</div>
+
+<script src="logreg.js"></script>
+</body>
+</html>

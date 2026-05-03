@@ -1,0 +1,237 @@
+
+
+body{
+  margin:0;
+  font-family: Arial;
+  color:white;
+}
+
+/* soft hospital glow background (fixed clean version) */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+
+  background:
+    radial-gradient(circle at top left, #38bdf8(11, 81, 231, 0.1), transparent 20%),
+    radial-gradient(circle at bottom right, #38bdf8(6, 68, 236, 0.1), transparent 20%),
+    linear-gradient(135deg, #38bdf8(15,23,42,0.4), #38bdf8(30,41,59,0.4));
+
+  z-index:-2;
+}
+/* moving glow background */
+body::before{
+  content:"";
+  position:fixed;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+
+  background:
+    radial-gradient(circle,#38bdf8, transparent 40%),
+    radial-gradient(circle at bottom right, #38bdf8, transparent 40%);
+
+  animation: moveBg 8s linear infinite;
+  z-index:-1;
+}
+
+@keyframes moveBg{
+  0%{transform: rotate(0deg);}
+  100%{transform: rotate(360deg);}
+}
+
+/* ======================
+   CENTER CONTAINER IMPROVE
+====================== */
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* ======================
+   LOGIN / REGISTER CARD
+====================== */
+#loginBox, #registerBox{
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(15px);
+
+  padding: 30px;
+  width: 320px;
+  text-align: center;
+
+  border-radius: 16px;
+  border: 1px solid rgba(0,229,255,0.25);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+
+  transition: 0.3s ease;
+  animation: popIn 0.5s ease;
+}
+
+/* hover glow */
+#loginBox:hover, #registerBox:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 15px 50px rgba(0,229,255,0.2);
+}
+
+/* animation entry */
+@keyframes popIn{
+  from{
+    transform: scale(0.9);
+    opacity:0;
+  }
+  to{
+    transform: scale(1);
+    opacity:1;
+  }
+}
+
+/* ======================
+   INPUT DESIGN
+====================== */
+input{
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+
+  background: rgba(255,255,255,0.05);
+  color: white;
+
+  outline: none;
+  transition: 0.3s;
+}
+
+/* input focus glow */
+input:focus{
+  border: 1px solid #00e5ff;
+  box-shadow: 0 0 15px rgba(0,229,255,0.4);
+  transform: scale(1.02);
+}
+
+/* ======================
+   BUTTON PREMIUM STYLE
+====================== */
+button{
+  width: 100%;
+  padding: 12px;
+
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  border: none;
+  cursor: pointer;
+
+  color: black;
+  font-weight: bold;
+
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+
+  transition: 0.3s;
+}
+
+/* button shine effect */
+button::after{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-60%;
+  width:40%;
+  height:200%;
+  background: rgba(255,255,255,0.3);
+  transform: rotate(25deg);
+  transition: 0.5s;
+}
+
+button:hover::after{
+  left:120%;
+}
+
+button:hover{
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,229,255,0.3);
+}
+
+/* ======================
+   TEXT LINKS
+====================== */
+p{
+  margin-top:10px;
+  font-size:12px;
+  cursor:pointer;
+  color:#cbd5e1;
+  transition:0.3s;
+}
+
+p:hover{
+  color:#00e5ff;
+  letter-spacing:1px;
+}
+
+/* ======================
+   HEADERS
+====================== */
+h2{
+  color:#00e5ff;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+.input-group{
+  display:flex;
+  align-items:center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius:10px;
+  margin:8px 0;
+  padding:5px 10px;
+}
+
+.input-group span{
+  margin-right:8px;
+  font-size:16px;
+}
+
+.input-group input{
+  border:none;
+  background:transparent;
+  width:100%;
+  color:white;
+  outline:none;
+}
+
+/* ======================
+   MODERN MEDICAL LOGIN BACKGROUND
+====================== */
+.login-bg{
+  position: fixed;
+  inset: 0;
+
+  background:
+    linear-gradient(135deg, rgba(30,60,114,0.85), rgba(42,82,152,0.85)),
+    url("logo.png") center/cover no-repeat;
+
+  z-index: -2;
+}
+
+/* soft medical floating glow */
+.login-bg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,229,255,0.25), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(56,189,248,0.20), transparent 45%);
+
+  animation: floatGlow 10s infinite linear;
+}
+
+@keyframes floatGlow{
+  0%{ transform: rotate(0deg); }
+  100%{ transform: rotate(360deg); }
+}

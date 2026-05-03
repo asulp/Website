@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>User View</title>
+<link rel="stylesheet" href="user.css">
+</head>
+
+<body>
+<div id="imgModal" class="modal" onclick="closeModal()">
+  <img id="modalImg">
+</div>
+<header class="user-header">
+  <div class="logo">Nursing Department Link</div>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="#postList">Posts</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+</header>
+
+<div class="user-dashboard">
+
+<br><br><br>
+
+<h1>DEPARTMENT INFORMATION</h1>
+
+<select id="filter" onchange="filterPosts()">
+  
+  <option value="Announcement">Announcement</option>
+  <option value="Activity">Activity</option>
+
+</select>
+
+<!-- ONLY ONE POST LIST -->
+<div id="postList"></div>
+
+</div>
+
+<script src="user.js"></script>
+</body>
+</html>

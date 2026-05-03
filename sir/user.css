@@ -1,0 +1,372 @@
+/* ======================
+   GLOBAL FIXED
+====================== */
+body {
+  font-family: Arial;
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: white;
+  overflow-x: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* glow background */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at top left, rgba(0,229,255,0.15), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(0,150,255,0.15), transparent 45%);
+  z-index:-1;
+}
+
+/* ======================
+   LOGIN CENTER FIX
+====================== */
+.container {
+  width: 350px;
+  padding: 25px;
+  text-align: center;
+
+  background: rgb(255, 255, 255);
+  border-radius: 15px;
+
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ======================
+   DASHBOARD FIX
+====================== */
+.dashboard, .user-dashboard {
+  width: 90%;
+  max-width: 1000px;
+  margin: 90px auto 40px;
+  padding: 25px;
+
+  background: rgba(255,255,255,0.10);
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* ======================
+   HEADER FIX (CENTER + SAFE)
+====================== */
+/* ======================
+   HEADER FIX (SIDE BUT NOT STUCK ON EDGE)
+====================== */
+.user-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 40px; /* 🔥 may space sa left & right */
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(0,229,255,0.3);
+  z-index: 1000;
+
+  box-sizing: border-box;
+}
+
+/* LOGO */
+.user-header .logo{
+  color: #00e5ff;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* NAV RIGHT SIDE */
+.user-header nav{
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.user-header nav a{
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.user-header nav a:hover{
+  color: #00e5ff;
+}
+/* ======================
+   INPUTS (FIX WHITE TEXT)
+====================== */
+input, textarea, select {
+  width: 90%;
+  padding: 12px;
+  margin: 6px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: white; /* FIXED */
+
+  outline: none;
+}
+
+/* placeholder fix */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* ======================
+   BUTTONS
+====================== */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover{
+  transform: scale(1.03);
+}
+
+/* delete */
+.card button{
+  background: #ef4444;
+  color: white;
+}
+
+/* ======================
+   GRID
+====================== */
+#userList, #postList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* ======================
+   CARD
+====================== */
+.box, .card {
+  padding: 15px;
+  background: rgba(255,255,255,0.10);
+
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* ======================
+   FIX TEXT (IMPORTANT PART)
+====================== */
+.card h1,
+.card h2,
+.card h3,
+.card p,
+.box h1,
+.box h2,
+.box h3,
+.box p {
+  color: white;
+}
+
+.card img{
+  width: 100%;
+  height: 200px;
+  object-fit: contain; /* 🔥 important: hindi putol / hindi stretch */
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.card img:hover{
+  transform: scale(1.02);
+}
+
+/* hover effect */
+.card img:hover{
+  transform: scale(1.03);
+}
+
+/* safety wrapper (IMPORTANT FIX) */
+.card{
+  overflow: hidden;
+}
+
+select{
+  width: 90%;
+  padding: 12px;
+  margin: 6px;
+
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.2);
+
+  background: rgba(15, 23, 42, 0.8);
+  color: white;
+
+  outline: none;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+/* OPTIONS ALWAYS CLEAR */
+select option{
+  background: #0f172a;
+  color: white;
+}
+
+/* HOVER = visible glow */
+select:hover{
+  border-color: #00e5ff;
+  box-shadow: 0 0 12px rgba(0,229,255,0.3);
+}
+
+/* FOCUS = hindi nawawala design */
+select:focus{
+  border: 1px solid #00e5ff;
+  box-shadow: 0 0 15px rgba(0,229,255,0.4);
+  transform: scale(1.02);
+}
+/* ======================
+   FULL SCREEN COVER (SEAMLESS)
+====================== */
+.cover{
+  width: 100%;
+  height: 100vh; /* 🔥 buong screen */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  /* combine image + gradient para bagay sa UI */
+  background:
+    linear-gradient(135deg, rgba(30,60,114,0.8), rgba(42,82,152,0.9)),
+    url('cover.jpg') center/cover no-repeat;
+
+  position: relative;
+}
+
+/* subtle glow overlay para match sa system */
+.cover::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+
+  background:
+    radial-gradient(circle at top left, rgba(0,229,255,0.15), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(0,150,255,0.15), transparent 40%);
+}
+
+/* TEXT */
+.cover-content{
+  z-index: 2;
+}
+
+.cover-content h1{
+  font-size: 38px;
+  margin: 0;
+  letter-spacing: 2px;
+  color: white;
+
+  text-shadow: 0 0 20px rgba(0,229,255,0.4);
+}
+
+.cover-content p{
+  margin-top: 10px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+}
+
+/* BUTTON (optional) */
+.cover-btn{
+  margin-top: 20px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+
+  background: #00e5ff;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.cover-btn:hover{
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0,229,255,0.4);
+}
+body::after{
+  content:"";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: 
+    linear-gradient(rgba(15,23,42,0.7), rgba(15,23,42,0.7)),
+    url("cover.jpg"); /* palitan mo image */
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  z-index: -2; /* nasa pinaka likod */
+}
+
+.modal{
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+}
+
+.modal img{
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(0,229,255,0.3);
+}
